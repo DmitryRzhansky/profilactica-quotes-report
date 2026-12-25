@@ -1,5 +1,10 @@
 const sections = [
-  ['links','Добавлен блок перелинковки','Перелинковка','link'],
+  ['doctors','Специалисты вынесены в отдельный блок','Специалисты','user-doctor'],
+  ['trust','Под первым экраном возвращены рейтинг и лицензия','Рейтинг и лицензия','certificate'],
+  ['callback','Для страниц услуг созданы уникальные формы заявки','Уникальные формы','rectangle-list'],
+  ['compare','Добавлено сравнение услуг','Сравнение услуг','scale-balanced'],
+  ['after','Добавлены рекомендации после оказания услуги','Рекомендации','clipboard-list'],
+  ['links','Добавлен блок перелинковки после прайса','Перелинковка','link'],
   ['quiz','Добавлены интерактивные блоки','Интерактивные блоки','list-check'],
   ['benefits','Обновлены преимущества','Преимущества','star'],
   ['stages','Обновлены этапы оказания услуг','Этапы','layer-group'],
@@ -30,6 +35,81 @@ function show(row,file){
   $('.picture img').alt=row.name;
   dialog.showModal();
   $('.picture').scrollTop=0;
+}
+const routes = [
+  [
+    "/uslugi/narkologicheskaya-pomoshh-na-domu/",
+    "/uslugi/narkologicheskaya-pomosh/"
+  ],
+  [
+    "/uslugi/ekstrennoe-vytrezvlenie/",
+    "/uslugi/narkologicheskaya-pomosh-v-moskve/chastnyj-vytrezvitel/"
+  ],
+  [
+    "/uslugi/kodirovanie-v-moskve/preparaty/",
+    "/kodirovanie/"
+  ],
+  [
+    "/uslugi/prinuditelnoe-kodirovanie-ot-alkogolizma/",
+    "/kodirovanie/"
+  ],
+  [
+    "/uslugi/srochnoe-kodirovanie-v-moskve/",
+    "/kodirovanie/"
+  ],
+  [
+    "/uslugi/srochnoe-kodirovanie-ot-alkogolizma/",
+    "/kodirovanie/"
+  ],
+  [
+    "/lechenie-zavisimosti-ot-soli-alfa-pwp/",
+    "/uslugi/lechenie-narkomanii-v-moskve/alfa-pvp/"
+  ],
+  [
+    "/uslugi/lechenie-zavisimosti-ot-soli-alfa-pwp/",
+    "/uslugi/lechenie-narkomanii-v-moskve/alfa-pvp/"
+  ],
+  [
+    "/uslugi/lechenie-narkomanii-v-moskve/soli/",
+    "/uslugi/lechenie-narkomanii-v-moskve/alfa-pvp/"
+  ],
+  [
+    "/uslugi/lechenie-narkomanii/lechenie-zavisimosti-ot-soli-alfa-pwp/",
+    "/uslugi/lechenie-narkomanii-v-moskve/alfa-pvp/"
+  ]
+];
+function renderRoutes(){
+  const a=markup('a','',nav);
+  a.href='#redirects';
+  a.innerHTML=icon('route')+'Редиректы';
+  const section=markup('section','',main);
+  section.id='redirects';
+  markup('h2','',section).textContent='Обновлены правила перенаправления';
+  const tab=markup('button','',markup('div','tabs',section));
+  tab.innerHTML='Адреса страниц <small>'+routes.length+'</small>'+icon('chevron-down');
+  const box=markup('div','routes',section);
+  box.id='route-list';
+  box.hidden=true;
+  tab.setAttribute('aria-controls',box.id);
+  tab.setAttribute('aria-expanded','false');
+  tab.onclick=()=>{
+    box.hidden=!box.hidden;
+    tab.setAttribute('aria-expanded',String(!box.hidden));
+  };
+  const table=markup('table','',box);
+  const head=table.createTHead().insertRow();
+  for(const label of ['Исходный адрес','Куда ведёт'])markup('th','',head).textContent=label;
+  const body=table.createTBody();
+  for(const paths of routes){
+    const row=body.insertRow();
+    for(const path of paths){
+      const link=markup('a','',row.insertCell());
+      link.href='https://profilactica.clinic'+path;
+      link.target='_blank';
+      link.rel='noopener';
+      link.textContent=path;
+    }
+  }
 }
 function render(){
   const words=normalize(search.value).split(' ').filter(Boolean);
@@ -90,6 +170,7 @@ function render(){
       };
     }
   }
+  if(!words.length)renderRoutes();
   highlight();
 }
 function highlight(){
