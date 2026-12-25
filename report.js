@@ -112,6 +112,40 @@ const routes = [
     "/uslugi/lechenie-narkomanii-v-moskve/alfa-pvp/"
   ]
 ];
+function renderGeoUpdate(){
+  const link=markup('a','',nav);
+  link.href='#geo-update';
+  link.innerHTML=icon('map-location-dot')+'1 593 геостраницы';
+  const section=markup('section','',main);
+  section.id='geo-update';
+  markup('h2','',section).textContent='Обновлены 1 593 страницы услуг по районам, станциям метро и городам';
+  const tabs=markup('div','tabs',section);
+  const items=[
+    ['Первый экран','Восстановлены компактные пункты в первом экране. Под ним размещены рейтинг на Яндекс Картах и лицензия. Для услуг без выезда показаны режим работы, рейтинг и способы оплаты.','lechenie-alkogolizma-na-domu-v-moskovskoy-oblasti'],
+    ['Цены и FAQ','Для каждого адреса подобраны прайс и ответы на вопросы. Прайсы оформлены в стиле основных услуг. У вопросов тонкий заголовок и отдельный контейнер без карточек врачей. Убраны повторяющиеся предупреждения с номерами 103 и 112. Стоимость дежурства нарколога указана по согласованию.','kapelnitsa-v-moskovskoy-oblasti'],
+    ['Комментарии врачей','Комментарии распределены по страницам и специалистам. Отредактированы бытовые примеры, сокращены отступы у коротких цитат. Из блока проверки убрана отметка «ПроДокторов», дата обновления зафиксирована на 26.12.2026.','psihiatr-na-dom-v-moskovskoy-oblasti'],
+    ['Города и структура','Убраны повторяющиеся разделы про дорогу, ожидание и приём, а также заключительный дисклеймер и источники. Выровнены отступы у вопросов и формы. Раздел «Куда мы выезжаем» получил заголовок H2. Выбор буквы открывает ссылки на города и посёлки без длинной прокрутки.','vyzov-narkologa-na-dom-v-moskovskoy-oblasty']
+  ];
+  items.forEach(([label,copy,slug],i)=>{
+    const tab=markup('button','',tabs);
+    tab.innerHTML=label+icon('chevron-down');
+    const box=markup('div','',section);
+    box.hidden=true;
+    box.id='geo-detail-'+i;
+    tab.setAttribute('aria-controls',box.id);
+    tab.setAttribute('aria-expanded','false');
+    tab.onclick=()=>{
+      box.hidden=!box.hidden;
+      tab.setAttribute('aria-expanded',String(!box.hidden));
+    };
+    markup('p','',box).textContent=copy;
+    const url=markup('a','page',box);
+    url.href='https://profilactica.clinic/uslugi/'+slug+'/';
+    url.target='_blank';
+    url.rel='noopener';
+    url.innerHTML='Адрес страницы после публикации '+icon('arrow-up-right-from-square');
+  });
+}
 function renderRoutes(){
   const item=markup('a','',nav);
   item.href='#sitemap';
@@ -165,6 +199,7 @@ function render(){
   $('#empty').hidden=!!rows.length;
   main.replaceChildren();
   nav.replaceChildren();
+  if(!words.length)renderGeoUpdate();
   for(const [key,title,label,symbol] of sections){
     const pageRows=examples[key] ? examples[key].map(([n,name,path,height,group])=>({
       n,name,url:'https://profilactica.clinic'+path,height,group,file:'screens/review/'+n+'.webp'
