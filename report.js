@@ -1,5 +1,9 @@
 const notes = {
-  geo:'В выездной службе первой открывается вкладка «Оборудование», за ней идёт «География выезда». Подписи внутри географии оформлены без H3. Московские страницы ведут на страницы округов. В округах перечислены станции метро, для которых есть страницы этой услуги. На страницах Московской области города сгруппированы по алфавиту. Примеры для округа и области показаны на услуге вызова нарколога.',
+  geo:'В Москве ссылки ведут на округа, в округах — на станции метро, в Московской области — на города и посёлки. На геостраницах список выведен отдельно. Убраны вкладки выездной службы, её кейсы, прайс с калькулятором, оплата, отзывы, преимущества и повторный блок лицензий. На московских страницах услуг первой открывается вкладка оборудования.',
+  profiles:'В 11 карточках показаны услуги и география. Для пяти выездных врачей добавлено 86 локаций. Четыре повторных названия объединены с существующими. В остальных шести профилях отдельно обозначена география клиники.',
+  checkup:'В форме и ответах на частые вопросы отображаются имя, фото и специальность одного врача из команды страницы. На геостраницах учитывается совпадение территории и направления. На примере ЦАО в обоих блоках указан Сергей Борисович Кривцов.',
+  results:'Пересмотрены финальные ответы 185 квизов. Убраны повторы в заголовках и пояснениях. Иллюстрация и текст расположены под заголовком по центру. В восьми результатах добавлена кнопка связи с клиникой.',
+  trail:'Из карточки специалиста можно перейти в раздел «Врачи» и на главную страницу клиники. Обновлена микроразметка BreadcrumbList. На восьми областных страницах последняя крошка больше не ссылается сама на себя.',
   legal:'Для каждой из 185 услуг подготовлен отдельный текст с предупреждениями и номерами 103 и 112. В каждой подборке 10 источников с указанием организации, сайта и языка. Ссылки добавлены в микроразметку страницы.',
   equipment:'На 11 страницах во вкладке «Оборудование» вместо общего видеоблока появились три карточки для конкретной услуги и памятка. Видео открываются по нажатию, для отдельных фрагментов есть ссылки с отметками времени.',
   trust:'Карточки рейтинга и лицензии остались под первым экраном. Повторный блок «Лицензии и разрешительная документация» внизу 185 страниц убран.',
@@ -8,7 +12,11 @@ const notes = {
   doctors:'Для каждой услуги показаны один или два специалиста. Подпись «Профессиональные навыки» больше не входит в структуру заголовков.'
 };
 const sections = [
-  ['geo','Возвращена география выезда','География выезда','map-location-dot'],
+  ['profiles','Обновлены карточки врачей и зоны выезда','Карточки врачей','address-card'],
+  ['checkup','В форме и FAQ показан специалист со страницы','Формы и FAQ','user-doctor'],
+  ['results','Исправлены финальные ответы квизов','Результаты квизов','list-check'],
+  ['trail','Восстановлены хлебные крошки','Навигация','route'],
+  ['geo','Обновлены геостраницы и ссылки по зонам выезда','География выезда','map-location-dot'],
   ['legal','Для каждой услуги добавлены дисклеймер и источники','Дисклеймеры и источники','book-medical'],
   ['equipment','Обновлена вкладка «Оборудование» выездной службы','Оборудование','stethoscope'],
   ['credits','Обновлён блок авторства','Автор и рецензент','address-card'],
@@ -49,7 +57,20 @@ function show(row,file){
   dialog.showModal();
   $('.picture').scrollTop=0;
 }
+const district='/uslugi/vyzov-narkologa-na-dom-v-czao/';
+const nik='/doctor/nikiforov-igor-anatolevich/';
+const examples={
+  profiles:[['nik','Никифоров Игорь Анатольевич',nik,546,'География клиники'],['aba','Абашина Татьяна Витальевна','/doctor/abashina-tatyana-vitalievna/',520,'Личная зона выезда']],
+  checkup:[['form','Форма вызова нарколога в ЦАО',district,647,'Форма и ответ'],['faq','Проверка ответа в FAQ',district,197,'Форма и ответ']],
+  results:[['quiz','Вызов нарколога на дом','/uslugi/narkolog-na-dom-v-moskve/',609,'Повторный осмотр']],
+  trail:[['crumbs','Переход к списку врачей',nik,192,'Карточка врача']]
+};
 const routes = [
+  ['/sitemap_index.xml','/sitemap.xml'],
+  ['/wp-sitemap.xml','/sitemap.xml'],
+  ['/geo-sitemap.xml','/sitemap.xml'],
+  ['/wp-sitemap-posts-uslugi-1.xml','/sitemap.xml'],
+  ['/post-sitemap2.xml','/sitemap.xml'],
   [
     "/uslugi/narkologicheskaya-pomoshh-na-domu/",
     "/uslugi/narkologicheskaya-pomosh/"
@@ -92,12 +113,25 @@ const routes = [
   ]
 ];
 function renderRoutes(){
+  const item=markup('a','',nav);
+  item.href='#sitemap';
+  item.innerHTML=icon('sitemap')+'Карта сайта';
+  const map=markup('section','',main);
+  map.id='sitemap';
+  markup('h2','',map).textContent='Создана единая XML-карта сайта';
+  markup('p','',map).textContent='В локальной карте 1 897 уникальных адресов, включая 1 593 геостраницы. Для каждого адреса указан lastmod. Даты берутся из WordPress и файлов геоданных. В robots.txt указан один адрес карты.';
+  const url=markup('a','page',map);
+  url.href='https://profilactica.clinic/sitemap.xml';
+  url.textContent='Адрес карты после публикации';
+  url.target='_blank';url.rel='noopener';
+  url.insertAdjacentHTML('beforeend',icon('arrow-up-right-from-square'));
   const a=markup('a','',nav);
   a.href='#redirects';
   a.innerHTML=icon('route')+'Редиректы';
   const section=markup('section','',main);
   section.id='redirects';
   markup('h2','',section).textContent='Обновлены правила перенаправления';
+  markup('p','',section).textContent='Старые XML-карты перенаправляются на /sitemap.xml с кодом 301. Архивы по датам, авторам, рубрикам и тегам ведут на /blog/. Статьи и пагинация блога сохранены.';
   const tab=markup('button','',markup('div','tabs',section));
   tab.innerHTML='Адреса страниц <small>'+routes.length+'</small>'+icon('chevron-down');
   const box=markup('div','routes',section);
@@ -132,7 +166,9 @@ function render(){
   main.replaceChildren();
   nav.replaceChildren();
   for(const [key,title,label,symbol] of sections){
-    const pageRows=rows.filter(row=>heights[key][row.n]>0).map(row=>
+    const pageRows=examples[key] ? examples[key].map(([n,name,path,height,group])=>({
+      n,name,url:'https://profilactica.clinic'+path,height,group,file:'screens/review/'+n+'.webp'
+    })).filter(row=>words.every(word=>normalize(row.name+' '+row.url+' '+title).includes(word))) : rows.filter(row=>heights[key][row.n]>0).map(row=>
       key==='geo' && Number(row.n)<=185 ? {...row,group:'Москва'} : row
     );
     if(!pageRows.length)continue;
@@ -144,6 +180,9 @@ function render(){
     const h=markup('h2','',section);
     h.textContent=title;
     if(notes[key])markup('p','',section).textContent=notes[key];
+    if(key==='profiles'){
+      markup('p','',section).textContent='По 758 страницам совпадают услуга и территория, ещё 826 распределены по территории. Девять общих страниц МО относятся ко всей команде. Территориальное распределение требует подтверждения клиникой.';
+    }
     if(key==='credits'){
       markup('p','',section).textContent='Первый специалист в блоке врачей указан как автор, второй — как рецензент. Если специалист один, указан только автор. Дата обновления зафиксирована на 25.12.2026. Ссылки с имён и отметка «ПроДокторов» убраны.';
     }
@@ -170,13 +209,13 @@ function render(){
         gallery.setAttribute('aria-label',group);
         for(const row of groupRows){
           const article=markup('article','',gallery);
-          const file='screens/'+key+'/'+row.n.padStart(3,'0')+'.webp?v=5';
+          const file=row.file||'screens/'+key+'/'+row.n.padStart(3,'0')+'.webp?v=6';
           const button=markup('button','shot',article);
           button.setAttribute('aria-label','Увеличить снимок — '+row.name);
           const img=markup('img','',button);
           img.loading='lazy';
-          img.width=1440;
-          img.height=heights[key][row.n];
+          img.width=({form:461,faq:682,quiz:1384,aba:1384,nik:1384})[row.n]||1440;
+          img.height=row.height||(key==='geo'&&({'187':1092,'188':1910})[row.n])||heights[key][row.n];
           img.src=file;
           img.alt=label+' — '+row.name;
           button.insertAdjacentHTML('beforeend',icon('magnifying-glass-plus'));
@@ -190,6 +229,7 @@ function render(){
     }
   }
   if(!words.length)renderRoutes();
+  $('#empty').hidden=!!main.children.length;
   highlight();
 }
 function highlight(){
