@@ -68,3 +68,4 @@ main{padding:28px 15px 55px}section{scroll-margin-top:72px}
 .routes td,.routes th{padding:12px 10px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .routes th{background:#eff5f9}
 @media(max-width:980px){nav.open{overflow-y:auto;max-height:calc(90dvh - 64px)}}
+#credits p{max-width:78ch;margin:0 0 20px;color:var(--muted);font-size:15px}

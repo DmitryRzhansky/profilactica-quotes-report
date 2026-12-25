@@ -1,4 +1,5 @@
 const sections = [
+  ['credits','Обновлён блок авторства','Автор и рецензент','address-card'],
   ['doctors','Специалисты вынесены в отдельный блок','Специалисты','user-doctor'],
   ['trust','Под первым экраном возвращены рейтинг и лицензия','Рейтинг и лицензия','certificate'],
   ['callback','Для страниц услуг созданы уникальные формы заявки','Уникальные формы','rectangle-list'],
@@ -128,6 +129,9 @@ function render(){
     section.id=key;
     const h=markup('h2','',section);
     h.textContent=title;
+    if(key==='credits'){
+      markup('p','',section).textContent='Первый специалист в блоке врачей указан как автор, второй — как рецензент. Если специалист один, указан только автор. Дата обновления зафиксирована на 25.12.2026. Ссылки с имён и отметка «ПроДокторов» убраны.';
+    }
     const tabs=markup('div','tabs',section);
     tabs.setAttribute('role','group');
     tabs.setAttribute('aria-label',label);
