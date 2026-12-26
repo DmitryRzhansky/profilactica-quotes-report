@@ -121,6 +121,13 @@ function renderGeoUpdate(){
   markup('h2','',section).textContent='Обновлены 1 593 страницы услуг по районам, станциям метро и городам';
   const tabs=markup('div','tabs',section);
   const items=[
+    ['Этапы помощи','Для 1 593 страниц подготовлены 7 547 этапов с иллюстрациями. Если расчётное время в пути превышает 20 минут, под этапами появляется отдельная плашка с маршрутом.','kodirovanie-v-moskve/altufevo'],
+    ['Перелинковка','После прайса и способов оплаты размещены ссылки на связанные услуги. Для каждой страницы подобраны заголовок, пояснения и иллюстрация. Панель со ссылками выделена тонкой чёрной рамкой.','vyzov-narkologa-na-dom-v-vao'],
+    ['Врачи и проверка','В блоке проверки указаны врачи из карточек на странице. Первый специалист указан как автор, второй как рецензент. Если специалист один, показан только автор.','kapelnitsa-v-moskovskoy-oblasti'],
+    ['Формы заявки','Вопросы в формах зависят от услуги и места выезда. В контактах указан врач, который оказывает услугу на этой территории.','vyzov-narkologa-na-dom-v-moskovskoy-oblasty'],
+    ['Время в пути','Перед вопросами и ответами добавлены местные ориентиры с расчётным временем в пути. В таблице приведены улицы, станции метро или населённые пункты.','kapelniczy-na-dom-v-altufevo'],
+    ['Фотографии','Для девяти общих страниц Московской области подготовлены отдельные фотографии для первого экрана. На московских страницах услуг восстановлены исходные фотографии.','reabilitaciya-v-moskovskoy-oblasti'],
+    ['Структура страниц','Удалены прежние блоки со статистикой обращений, историями клиентов и повторяющимися пояснениями о выезде. Убраны подписи к заменённым фотографиям.','vyzov-narkologa-na-dom-v-vao'],
     ['Первый экран','Восстановлены компактные пункты в первом экране. Под ним размещены рейтинг на Яндекс Картах и лицензия. Для услуг без выезда показаны режим работы, рейтинг и способы оплаты.','lechenie-alkogolizma-na-domu-v-moskovskoy-oblasti'],
     ['Цены и FAQ','Для каждого адреса подобраны прайс и ответы на вопросы. Прайсы оформлены в стиле основных услуг. У вопросов тонкий заголовок и отдельный контейнер без карточек врачей. Убраны повторяющиеся предупреждения с номерами 103 и 112. Стоимость дежурства нарколога указана по согласованию.','kapelnitsa-v-moskovskoy-oblasti'],
     ['Комментарии врачей','Комментарии распределены по страницам и специалистам. Отредактированы бытовые примеры, сокращены отступы у коротких цитат. Из блока проверки убрана отметка «ПроДокторов», дата обновления зафиксирована на 26.12.2026.','psihiatr-na-dom-v-moskovskoy-oblasti'],
@@ -140,10 +147,10 @@ function renderGeoUpdate(){
     };
     markup('p','',box).textContent=copy;
     const url=markup('a','page',box);
-    url.href='https://profilactica.clinic/uslugi/'+slug+'/';
+    url.href='https://test-server-domain.ru/uslugi/'+slug+'/';
     url.target='_blank';
     url.rel='noopener';
-    url.innerHTML='Адрес страницы после публикации '+icon('arrow-up-right-from-square');
+    url.innerHTML='Открыть на тестовом сайте '+icon('arrow-up-right-from-square');
   });
 }
 function renderRoutes(){
@@ -153,10 +160,10 @@ function renderRoutes(){
   const map=markup('section','',main);
   map.id='sitemap';
   markup('h2','',map).textContent='Создана единая XML-карта сайта';
-  markup('p','',map).textContent='В локальной карте 1 897 уникальных адресов, включая 1 593 геостраницы. Для каждого адреса указан lastmod. Даты берутся из WordPress и файлов геоданных. В robots.txt указан один адрес карты.';
+  markup('p','',map).textContent='В карте сайта 1 897 уникальных адресов, включая 1 593 геостраницы. Для каждого адреса указан lastmod. Даты берутся из WordPress и файлов геоданных. В robots.txt указан один адрес карты.';
   const url=markup('a','page',map);
-  url.href='https://profilactica.clinic/sitemap.xml';
-  url.textContent='Адрес карты после публикации';
+  url.href='https://test-server-domain.ru/sitemap.xml';
+  url.textContent='Карта тестового сайта';
   url.target='_blank';url.rel='noopener';
   url.insertAdjacentHTML('beforeend',icon('arrow-up-right-from-square'));
   const a=markup('a','',nav);
@@ -185,7 +192,7 @@ function renderRoutes(){
     const row=body.insertRow();
     for(const path of paths){
       const link=markup('a','',row.insertCell());
-      link.href='https://profilactica.clinic'+path;
+      link.href='https://test-server-domain.ru'+path;
       link.target='_blank';
       link.rel='noopener';
       link.textContent=path;
@@ -202,7 +209,7 @@ function render(){
   if(!words.length)renderGeoUpdate();
   for(const [key,title,label,symbol] of sections){
     const pageRows=examples[key] ? examples[key].map(([n,name,path,height,group])=>({
-      n,name,url:'https://profilactica.clinic'+path,height,group,file:'screens/review/'+n+'.webp'
+      n,name,url:'https://test-server-domain.ru'+path,height,group,file:'screens/review/'+n+'.webp'
     })).filter(row=>words.every(word=>normalize(row.name+' '+row.url+' '+title).includes(word))) : rows.filter(row=>heights[key][row.n]>0).map(row=>
       key==='geo' && Number(row.n)<=185 ? {...row,group:'Москва'} : row
     );
